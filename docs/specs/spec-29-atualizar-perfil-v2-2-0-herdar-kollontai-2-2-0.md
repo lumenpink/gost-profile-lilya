@@ -86,5 +86,7 @@ breaking: true
 ---
 
 ## 5. Resultados de Validação (Quality Gate)
-- Todas as suítes normativas em `tests/*.sh` executadas com 100% de conformidade.
-- `cccp check --strict` aprovado com 100% de conformidade.
+- **Suíte Normativa:** Todas as 7 suítes de teste em `tests/*.sh` executadas com 100% de conformidade.
+- **Cobertura de Mutações:** 5 mutantes eliminados em `test_versions_catalog_spec.sh`, 4 mutantes eliminados em `test_upgrade_md_spec.sh`, 5 em `audit_profile.sh` e 6 em `test_lilya_v2_1_spec.sh`.
+- **Artefato Canônico:** `site/2.2.0/UPGRADE.md` publicado e auditado contra o contrato GOST v3.0.0.
+- **Auditoria Strict:** `cccp check --strict` aprovado com 7/7 (100% de conformidade).

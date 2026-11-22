@@ -112,11 +112,11 @@ else
     FAILED=1
 fi
 
-# 6. VERSION deve ser 2.1.0
-if [ -f "$VERSION_FILE" ] && [ "$(cat "$VERSION_FILE" | tr -d '[:space:]')" = "2.1.0" ]; then
-    echo "  [PASS] VERSION fixado em 2.1.0"
+# 6. VERSION deve ser 2.2.0
+if [ -f "$VERSION_FILE" ] && [ "$(cat "$VERSION_FILE" | tr -d '[:space:]')" = "2.2.0" ]; then
+    echo "  [PASS] VERSION fixado em 2.2.0"
 else
-    echo "  [FAIL] VERSION nao e 2.1.0"
+    echo "  [FAIL] VERSION nao e 2.2.0"
     FAILED=1
 fi
 
