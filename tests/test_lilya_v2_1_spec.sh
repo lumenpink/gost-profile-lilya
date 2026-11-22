@@ -7,7 +7,7 @@ RULES="$REPO_DIR/rules.toml"
 LOCALES="$REPO_DIR/locales/pt-br.toml"
 VERSION_FILE="$REPO_DIR/VERSION"
 
-echo "=== [TEST] Auditoria de Conformidade Lilya v2.1.0 (#18) ==="
+echo "=== [TEST] Auditoria de Conformidade Lilya v2.2.0 (#18) ==="
 
 FAILED=0
 
@@ -15,7 +15,7 @@ FAILED=0
 if grep -qF 'standard: "lilya"' "$PROFILE" && \
    grep -qF 'tier: "operational"' "$PROFILE" && \
    grep -qF 'standard: "kollontai"' "$PROFILE" && \
-   grep -qF 'base_url: "https://kollontai.2lp.in/2.1.0/"' "$PROFILE"; then
+   grep -qF 'base_url: "https://kollontai.2lp.in/2.2.0/"' "$PROFILE"; then
     echo "  [PASS] Frontmatter universal com herança de kollontai conforme"
 else
     echo "  [FAIL] Frontmatter universal ausente ou incorreto em profile.md"
@@ -30,20 +30,20 @@ else
     echo "  [PASS] Ausência de termos imperialistas em profile.md e site/"
 fi
 
-# 2.1 Paridade de site/2.1.0/RULES.md com profile.md
-if ! cmp -s "$PROFILE" "$REPO_DIR/site/2.1.0/RULES.md"; then
-    echo "  [FAIL] site/2.1.0/RULES.md diverge de profile.md"
+# 2.1 Paridade de site/2.2.0/RULES.md com profile.md
+if ! cmp -s "$PROFILE" "$REPO_DIR/site/2.2.0/RULES.md"; then
+    echo "  [FAIL] site/2.2.0/RULES.md diverge de profile.md"
     FAILED=1
 else
-    echo "  [PASS] site/2.1.0/RULES.md sincronizado com profile.md"
+    echo "  [PASS] site/2.2.0/RULES.md sincronizado com profile.md"
 fi
 
-# 2.2 Paridade de site/2.1.0/RULES.toml com rules.toml
-if ! cmp -s "$RULES" "$REPO_DIR/site/2.1.0/RULES.toml"; then
-    echo "  [FAIL] site/2.1.0/RULES.toml diverge ou ausente em relacao a rules.toml"
+# 2.2 Paridade de site/2.2.0/RULES.toml com rules.toml
+if ! cmp -s "$RULES" "$REPO_DIR/site/2.2.0/RULES.toml"; then
+    echo "  [FAIL] site/2.2.0/RULES.toml diverge ou ausente em relacao a rules.toml"
     FAILED=1
 else
-    echo "  [PASS] site/2.1.0/RULES.toml sincronizado com rules.toml"
+    echo "  [PASS] site/2.2.0/RULES.toml sincronizado com rules.toml"
 fi
 
 # 3. Formalização do Gossnab e banimento de manifestos estáticos
@@ -159,7 +159,7 @@ assert ver.startswith("v"), "Deveria identificar presenca de prefixo v"
 echo "  [PASS] Mutante 4 (rejeição de prefixo v em VERSION) detectado"
 
 # Mutante 5: detecção de termo proibido em site/
-cat "$REPO_DIR/site/2.1.0/RULES.md" > "$TMP_MUT"
+cat "$REPO_DIR/site/2.2.0/RULES.md" > "$TMP_MUT"
 echo "soberania total" >> "$TMP_MUT"
 if grep -qi "soberan" "$TMP_MUT"; then
     echo "  [PASS] Mutante 5 (termo proibido em site/ detectado) conforme"
