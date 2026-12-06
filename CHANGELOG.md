@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Features
+- **profile:** elevar Lilya para `2.3.0` herdando Kollontai `2.3.0`, formalizar `.gost/profile.toml` + `gossnab new` e publicar `site/2.3.0/` (closes #30)
+
 ### Added
 - **site:** publicar artefato UPGRADE.md da versao 2.1.0 com valid_since (closes #26)
 - **profile:** incorporar kombinat e kontur e expurgar referencias a perfil lumen (closes #25)
