@@ -1,22 +1,22 @@
 ---
 standard: "lilya"
 tier: "operational"
-version: "2.2.0"
+version: "2.3.0"
 locale: "pt-br"
 authority: "Standards Committee"
-published_at: "2026-11-08"
+published_at: "2026-12-06"
 inherits_from:
   standard: "kollontai"
   tier: "tactical"
-  version: "2.2.0"
-  base_url: "https://kollontai.2lp.in/2.2.0/"
+  version: "2.3.0"
+  base_url: "https://kollontai.2lp.in/2.3.0/"
 ---
 
 # Perfil de Implementação GOST: Lilya
 
 > **Sobre este Perfil:**  
-> O perfil **Lilya** é a especialização autoral, pessoal e de infraestrutura do padrão **[GOST](https://gost.2lp.in)**.  
-> Ele estende diretamente o perfil base **[Kollontai](https://kollontai.2lp.in)** (`extends: https://kollontai.2lp.in/profile.md`), herdando a autoridade do Maestro **`cccp`**, a matriz de toolchains homologadas e os protocolos de distribuição, aplicando precedência estrita (*deep override*) para a forja canônica em `gambi.2lp.in`, publicação na borda (`*.2lp.in`), catálogo de binários (`banca.2lp.in`), afirmação identitária transfeminista no rodapé e entrega contínua nos servidores `obizero`, `obione` e `obitwo`.
+> O perfil **Lilya** é a especialização autoral, pessoal e de infraestrutura do padrão **[GOST 3.1.0](https://gost.2lp.in/3.1.0/RULES.md)**.  
+> Ele estende diretamente o perfil base **[Kollontai 2.3.0](https://kollontai.2lp.in/2.3.0/RULES.md)** (`inherits_from: https://kollontai.2lp.in/2.3.0/`), herdando a autoridade do Maestro **`cccp`**, a matriz de toolchains homologadas e os protocolos de distribuição, aplicando precedência estrita (*deep override*) para a forja canônica em `gambi.2lp.in`, publicação na borda (`*.2lp.in`), catálogo de binários (`banca.2lp.in`), afirmação identitária transfeminista no rodapé e entrega contínua nos servidores `obizero`, `obione` e `obitwo`.
 
 ---
 
@@ -288,38 +288,22 @@ services:
 
 ---
 
-## 8. Sobreposição de Regras de Conformidade (`lilya_rules.json`)
+## 8. Configuração Declarativa (`.gost/profile.toml`) e Fluxo do Dia Zero
 
-Quando o `cccp sync` compila as regras para um repositório sob o perfil Lilya, as seguintes parametrizações específicas sobrepõem (*deep merge*) o `rules.json` base da GOST:
+Todo repositório regulado pelo perfil **Lilya** declara sua adesão exclusivamente no manifesto `.gost/profile.toml` (SSOT local), extinguindo `GOSTVER` e `.rules/`:
 
-```json
-{
-  "extends": "GOST-2.0.0",
-  "profile": "lilya",
-  "rules_override": [
-    {
-      "id": "GOST-09-SITE-SECURITY-HEADERS",
-      "require_footer_links": [
-        "https://travesti.2lp.in/",
-        "https://lumen.pink"
-      ]
-    },
-    {
-      "id": "GOST-10-CI-HERMETIC-SINGLE-FILE",
-      "allowed_uses_domains": ["gambi.2lp.in"],
-      "allowed_run_domains": ["gambi.2lp.in", "crates.2lp.in", "banca.2lp.in"]
-    },
-    {
-      "id": "GOST-25-REMOTES-AND-INBOX-QUARANTINE",
-      "required_origin_pattern": "^git@gambi\\.2lp\\.in:lumen/[a-z0-9-]+\\.git$",
-      "required_mirrors": {
-        "codeberg": "https://codeberg.org/lumenpink/<slug>.git",
-        "github": "https://github.com/lumenpink/<slug>.git"
-      }
-    }
-  ]
-}
+```toml
+# .gost/profile.toml
+url = "https://lilya.2lp.in"
+version = "2.3.0"
+languages = ["rust"]
+locales = ["pt-br", "en"]
 ```
+
+### Provisionamento e Compilação em Cascata
+1. **Dia Zero (`gossnab new`):** O comando `gossnab new <slug>` cria a anatomia completa (`.gost/profile.toml`, `.gost/metadata.json`, `.gost/delivery.toml`, `.cccprc`, `VERSION`, `CHANGELOG.md`, `LICENSE`, `README.md`, `site/` e `.forgejo/workflows/ci.yml`).
+2. **Montagem Local (`cccp gost setup` / `cccp profile assemble`):** Compila `.gost/GOST.md` e `.gost/rules.toml` em cascata (`GOST 3.1.0 -> GOSPLAN 1.1.0 -> Kollontai 2.3.0 -> Lilya 2.3.0`) somando `CUSTOM.md` e `custom-rules.toml` locais.
+3. **Auditoria (`cccp check --strict`):** Executa as regras declarativas compiladas (Kollontai + Lilya) sem leitura de manifestos legados.
 
 ---
 
