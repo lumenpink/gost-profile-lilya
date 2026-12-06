@@ -1,1 +1,0 @@
-../spec-12-orquestracao-kombinat.md
