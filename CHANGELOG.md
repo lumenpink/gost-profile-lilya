@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Features
+- **docs:** migrar specs efemeras de `docs/` para a forja, sanear vocabulario e purgar diretorio conforme `GOSPLAN-005` (closes #31)
 - **profile:** elevar Lilya para `2.3.0` herdando Kollontai `2.3.0`, formalizar `.gost/profile.toml` + `gossnab new` e publicar `site/2.3.0/` (closes #30)
 
 ### Added
