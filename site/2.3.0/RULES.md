@@ -321,14 +321,30 @@ Todo utilitário CLI ou ferramenta de linha de comando voltada a desenvolvedores
 
 O perfil Lilya consolida as regras operacionais idiossincráticas da fábrica de software Tulipa, subordinadas aos decretos da Kollontai e às diretrizes do GOSPLAN:
 
-| ID | Nome Canônico | Escopo | Descrição Sumária |
+| ID | Nome Canônico | Escopo | Severidade | Descrição Sumária |
+| :--- | :--- | :--- | :--- | :--- |
+| **LILYA-001** | `VERSION-NO-V-PREFIX` | `project` | `error` | Proíbe estritamente o uso do prefixo 'v' no arquivo canônico `VERSION`. |
+| **LILYA-002** | `TRANSFEMINIST-IDENTITY-REQUIRED` | `project` | `warn` | Exige a afirmação de identidade transfeminista (`travesti`, `lumen.pink`) na documentação ou site. |
+| **LILYA-003** | `PRIMARY-FORGE-GAMBI-CANONICAL` | `project` | `error` | Declaração mandatória da forja canônica Tulipa `gambi.2lp.in` em `.cccprc`. |
+| **LILYA-004** | `CCCPRC-FILE-REQUIRED` | `project` | `error` | Presença e configuração obrigatória do arquivo `.cccprc` na raiz do repositório. |
+| **LILYA-005** | `STATIC-MANIFESTS-PROHIBITED` | `project` | `error` | Proibição estrita de manifestos estáticos `catalog.json` e `kombinat.toml`. |
+| **LILYA-006** | `STRICT-COMPOSE-YAML-EXTENSION` | `project` | `warn` | Proibição de `.yml` e `docker-compose.yml`, exigindo estritamente `compose.yaml`. |
+| **LILYA-007** | `METADATA-MANIFEST-SCHEMA` | `project` | `error` | Validação de schema do manifesto canônico de metadados Gossnab `.gost/metadata.json`. |
+| **LILYA-008** | `CLI-HELP-INFORMATIVE-POST-BUILD` | `post-build` | `error` | Validação pós-compilação de texto informativo e estruturado via flag `--help`. |
+| **LILYA-009** | `CLI-VERSION-METADATA-PARITY-POST-BUILD` | `post-build` | `error` | Validação pós-compilação de paridade exata da saída de `--version` com o arquivo `VERSION`. |
+
+### 10.1 Severidades em Camadas do Catálogo
+
+As severidades do catálogo aplicam a diretriz em camadas da GOST (§17): `error` é reservado ao estrutural — (a) integridade do ciclo DD-TDD e da rastreabilidade, (b) anatomia mínima e metadados canônicos, (c) segurança, (d) contrato com outra camada ou consumidor. Não atendendo a nenhum desses critérios, a regra é `warn`, com bloqueio **somente em auditoria periódica** (escopos `git-history` e `post-build`), nunca como portão de todo commit. **Toda** regra do catálogo tem severidade declarada. Nenhuma regra herdada de camada superior foi rebaixada: LILYA-001..009 são regras próprias da camada operacional, classificadas pelos critérios da diretriz, como ela manda. Reclassificação registrada (antes: todas constavam como `error`):
+
+| ID | Antes | Depois | Justificativa de camada |
 | :--- | :--- | :--- | :--- |
-| **LILYA-001** | `VERSION-NO-V-PREFIX` | `project` | Proíbe estritamente o uso do prefixo 'v' no arquivo canônico `VERSION`. |
-| **LILYA-002** | `TRANSFEMINIST-IDENTITY-REQUIRED` | `project` | Exige a afirmação de identidade transfeminista (`travesti`, `lumen.pink`) na documentação ou site. |
-| **LILYA-003** | `PRIMARY-FORGE-GAMBI-CANONICAL` | `project` | Declaração mandatória da forja canônica Tulipa `gambi.2lp.in` em `.cccprc`. |
-| **LILYA-004** | `CCCPRC-FILE-REQUIRED` | `project` | Presença e configuração obrigatória do arquivo `.cccprc` na raiz do repositório. |
-| **LILYA-005** | `STATIC-MANIFESTS-PROHIBITED` | `project` | Proibição estrita de manifestos estáticos `catalog.json` e `kombinat.toml`. |
-| **LILYA-006** | `STRICT-COMPOSE-YAML-EXTENSION` | `project` | Proibição de `.yml` e `docker-compose.yml`, exigindo estritamente `compose.yaml`. |
-| **LILYA-007** | `METADATA-MANIFEST-SCHEMA` | `project` | Validação de schema do manifesto canônico de metadados Gossnab `.gost/metadata.json`. |
-| **LILYA-008** | `CLI-HELP-INFORMATIVE-POST-BUILD` | `post-build` | Validação pós-compilação de texto informativo e estruturado via flag `--help`. |
-| **LILYA-009** | `CLI-VERSION-METADATA-PARITY-POST-BUILD` | `post-build` | Validação pós-compilação de paridade exata da saída de `--version` com o arquivo `VERSION`. |
+| **LILYA-001** | `error` | `error` | (b)+(d) O formato do `VERSION` é metadado canônico (GOST §4.1) e contrato de leitura do rito de release e dos consumidores — prefixo `v` quebra a paridade tag × `VERSION`. |
+| **LILYA-002** | `error` | **`warn`** | Forma e apresentação documental: a afirmação de identidade é conteúdo editorial da documentação; a ausência não quebra ciclo, anatomia, segurança nem contrato técnico. |
+| **LILYA-003** | `error` | `error` | (d) A declaração da forja primária no `.cccprc` é o contrato de roteamento que Maestro e Gossnab consomem para operar sobre o repositório. |
+| **LILYA-004** | `error` | `error` | (b) A presença do `.cccprc` na raiz é anatomia mínima e configuração canônica do repositório. |
+| **LILYA-005** | `error` | `error` | (d) Manifesto estático cria fonte concorrente contra o contrato de fonte única via API do Gossnab (inventário e estado de dependências); a dessincronia quebra os consumidores. |
+| **LILYA-006** | `error` | **`warn`** | Forma e nomenclatura: a unicidade canônica da extensão (`.yaml`, GOST §2.4) é padronização de forma — o orquestrador lê ambas as extensões e a divergência não quebra ciclo, segurança nem contrato. |
+| **LILYA-007** | `error` | `error` | (b)+(d) O `.gost/metadata.json` é o manifesto de metadados canônico (GOST-26) e o seu schema é consumido pelo Gossnab. |
+| **LILYA-008** | `error` | `error` | (d) O `--help` informativo é a interface canônica do artefato entregue (§9); binário que não responde à própria interface rompe o contrato de entrega no escopo `post-build`. |
+| **LILYA-009** | `error` | `error` | (a)+(d) A paridade `--version` × `VERSION` é rastreabilidade da entrega: artefato cuja versão diverge do manifesto quebra a cadeia tag × `VERSION` × binário que os consumidores verificam. |
