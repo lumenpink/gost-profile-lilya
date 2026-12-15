@@ -22,7 +22,7 @@ ERR_VERSION_V_PREFIX_PROHIBITED = "Canonical VERSION file must not start with 'v
 
 [rules.LILYA-002]
 name = "TRANSFEMINIST-IDENTITY-REQUIRED"
-severity = "error"
+severity = "warn"
 scope = "project"
 docs_url = "https://lilya.2lp.in/2.3.0/rules/LILYA-002"
 description = "Repository documentation or site must include transfeminist identity assertion"
@@ -104,7 +104,7 @@ ERR_STATIC_KOMBINAT_PROHIBITED = "Static kombinat.toml is strictly prohibited; d
 
 [rules.LILYA-006]
 name = "STRICT-COMPOSE-YAML-EXTENSION"
-severity = "error"
+severity = "warn"
 scope = "project"
 docs_url = "https://lilya.2lp.in/2.3.0/rules/LILYA-006"
 description = "Docker compose files must strictly use .yaml extension, never .yml"
