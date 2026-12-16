@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Documentation
+- **spec:** cascata de versões da revisão 2026-12 — Lilya 2.4.0 herdando a Kollontai 2.4.0, snapshot `site/2.4.0` e `UPGRADE.md` encadeado (`replaces` 2.3.0, `valid_since` 2.1.0) (closes #32)
 - **spec:** severidades do catálogo Lilya reclassificadas pela diretriz em camadas da GOST (§17) — LILYA-002 e LILYA-006 para `warn`, 7 mantidas em `error`, coluna Severidade no §10 e nova §10.1 com antes/depois e justificativas; snapshot `site/2.3.0/RULES.*` sincronizado no próprio ticket (decisão A) (closes #33)
 
 ## [2.3.0] - 2026-12-15
