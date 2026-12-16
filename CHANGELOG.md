@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.0] - 2026-12-16
+
+### Documentation
+- reclassificar severidades do catalogo lilya (closes #33 - ph9)
+- reclassificar severidades do catalogo lilya conforme a diretriz em camadas (ref #33 - ph3)
+
+### Maintenance
+- subir a Lilya na cascata da revisão 2026-12 (closes #32)' (#36) from chore/32-subir-a-lilya-na-cascata-da-revisao-2026-12 into main
+- atualizar testes de versao para Lilya 2.4.0 e docs_url do catalogo compilado (ref #32 - ph8)
+- subir a Lilya para 2.4.0 herdando Kollontai 2.4.0, snapshot site/2.4.0 e UPGRADE.md encadeado (ref #32)
+- reclassificar as severidades do catálogo LILYA-001..009 conforme a diretriz em camadas (closes #33)' (#35) from docs/33-reclassificar-as-severidades-do-catalogo-lilya-001-009-conforme-a-diretriz-em-camadas into main
+- deploy-site somente em tag v* (lumen/gost#57)' (#34) from ci/gost57-deploy-site-so-tag into main
+- deploy-site somente em tag v* (ref lumen/gost#57)
+
 ## [Unreleased]
 
 ### Documentation
