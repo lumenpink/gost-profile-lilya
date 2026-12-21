@@ -1,22 +1,22 @@
 ---
 standard: "lilya"
 tier: "operational"
-version: "2.4.0"
+version: "2.5.0"
 locale: "pt-br"
 authority: "Standards Committee"
-published_at: "2026-12-16"
+published_at: "2026-12-21"
 inherits_from:
   standard: "kollontai"
   tier: "tactical"
-  version: "2.4.0"
-  base_url: "https://kollontai.2lp.in/2.4.0/"
+  version: "2.5.0"
+  base_url: "https://kollontai.2lp.in/2.5.0/"
 ---
 
 # Perfil de Implementação GOST: Lilya
 
 > **Sobre este Perfil:**  
 > O perfil **Lilya** é a especialização autoral, pessoal e de infraestrutura do padrão **[GOST 3.2.0](https://gost.2lp.in/3.2.0/RULES.md)**.  
-> Ele estende diretamente o perfil base **[Kollontai 2.4.0](https://kollontai.2lp.in/2.4.0/RULES.md)** (`inherits_from: https://kollontai.2lp.in/2.4.0/`), herdando a autoridade do Maestro **`cccp`**, a matriz de toolchains homologadas e os protocolos de distribuição, aplicando precedência estrita (*deep override*) para a forja canônica em `gambi.2lp.in`, publicação na borda (`*.2lp.in`), catálogo de binários (`banca.2lp.in`), afirmação identitária transfeminista no rodapé e entrega contínua nos servidores `obizero`, `obione` e `obitwo`.
+> Ele estende diretamente o perfil base **[Kollontai 2.5.0](https://kollontai.2lp.in/2.5.0/RULES.md)** (`inherits_from: https://kollontai.2lp.in/2.5.0/`), herdando a autoridade do Maestro **`cccp`**, a matriz de toolchains homologadas e os protocolos de distribuição, aplicando precedência estrita (*deep override*) para a forja canônica em `gambi.2lp.in`, publicação na borda (`*.2lp.in`), catálogo de binários (`banca.2lp.in`), afirmação identitária transfeminista no rodapé e entrega contínua nos servidores `obizero`, `obione` e `obitwo`.
 
 ---
 
@@ -295,14 +295,14 @@ Todo repositório regulado pelo perfil **Lilya** declara sua adesão exclusivame
 ```toml
 # .gost/profile.toml
 url = "https://lilya.2lp.in"
-version = "2.4.0"
+version = "2.5.0"
 languages = ["rust"]
 locales = ["pt-br", "en"]
 ```
 
 ### Provisionamento e Compilação em Cascata
 1. **Dia Zero (`gossnab new`):** O comando `gossnab new <slug>` cria a anatomia completa (`.gost/profile.toml`, `.gost/metadata.json`, `.gost/delivery.toml`, `.cccprc`, `VERSION`, `CHANGELOG.md`, `LICENSE`, `README.md`, `site/` e `.forgejo/workflows/ci.yml`).
-2. **Montagem Local (`cccp gost setup` / `cccp profile assemble`):** Compila `.gost/GOST.md` e `.gost/rules.toml` em cascata (`GOST 3.2.0 -> GOSPLAN 1.2.0 -> Kollontai 2.4.0 -> Lilya 2.4.0`) somando `CUSTOM.md` e `custom-rules.toml` locais.
+2. **Montagem Local (`cccp gost setup` / `cccp profile assemble`):** Compila `.gost/GOST.md` e `.gost/rules.toml` em cascata (`GOST 3.3.0 -> GOSPLAN 1.3.0 -> Kollontai 2.5.0 -> Lilya 2.5.0`) somando `CUSTOM.md` e `custom-rules.toml` locais.
 3. **Auditoria (`cccp check --strict`):** Executa as regras declarativas compiladas (Kollontai + Lilya) sem leitura de manifestos legados.
 
 ---
