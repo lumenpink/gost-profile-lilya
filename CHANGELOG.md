@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.1] - 2026-12-21
+
+### Maintenance
+- subir a Lilya na cascata §4.1 — Lilya 2.5.0 (closes #40)' (#41) from chore/40-subir-a-lilya-na-cascata-4-1-lilya-2-5-0-herdando-kollontai-2-5-0 into main
+- atualizar testes de versao para Lilya 2.5.0 e docs_url do catalogo (ref #40 - ph8)
+- subir a Lilya para 2.5.0 herdando Kollontai 2.5.0, snapshot site/2.5.0 e UPGRADE.md encadeado (ref #40)
+- espelho de checks no GitHub, molde do lumen/gost#104 (ref #40)
+- remontar .gost/ na cadeia nova via cccp profile assemble (ref #32)' (#37) from chore/32-remontar-gost-cascata-2-4-0 into main
+- manter em .gost/rules.toml o catalogo da propria camada (padrao dos repos de perfil); o compilado de cadeia cheia e artefato de consumidor e quebrava o gate strict com warnings herdados (ref lumen/gost-profile-lilya#32)
+- remontar .gost/GOST.md e rules.toml na cadeia 3.2.0/1.2.0/2.4.0/2.4.0 via cccp profile assemble (ref lumen/gost-profile-lilya#32)
+- declarar .gost/profile.toml pinando Lilya 2.4.0 (ref lumen/gost-profile-lilya#32)
+
 ## [2.4.0] - 2026-12-16
 
 ### Documentation
