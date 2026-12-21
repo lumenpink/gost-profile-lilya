@@ -24,7 +24,7 @@ FAILED=0
 check_pattern 'standard: "lilya"' "Frontmatter standard: lilya" || FAILED=1
 check_pattern 'tier: "operational"' "Frontmatter tier: operational" || FAILED=1
 check_pattern 'standard: "kollontai"' "Herança de standard: kollontai" || FAILED=1
-check_pattern 'base_url: "https://kollontai.2lp.in/2.4.0/"' "Base URL https://kollontai.2lp.in/2.4.0/" || FAILED=1
+check_pattern 'base_url: "https://kollontai.2lp.in/2.5.0/"' "Base URL https://kollontai.2lp.in/2.5.0/" || FAILED=1
 
 # 2. Forja Canônica e Push Mirrors
 check_pattern 'gambi.2lp.in' "Menção à forja canônica gambi.2lp.in" || FAILED=1
