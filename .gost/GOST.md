@@ -5,28 +5,28 @@
 > A precedência é estrita de baixo para cima: cada camada subsequente sobrepõe as definições anteriores.
 
 ### 🌳 Árvore de Herança e Precedência Resolvida:
-1. Camada 1: `https://gost.2lp.in/3.2.0/RULES.md`
-2. Camada 2: `https://gosplan.2lp.in/1.2.0/RULES.md`
-3. Camada 3: `https://kollontai.2lp.in/2.4.0/RULES.md`
-4. Camada 4: `https://lilya.2lp.in/2.4.0/RULES.md`
+1. Camada 1: `https://gost.2lp.in/3.3.0/RULES.md`
+2. Camada 2: `https://gosplan.2lp.in/1.3.0/RULES.md`
+3. Camada 3: `https://kollontai.2lp.in/2.5.0/RULES.md`
+4. Camada 4: `https://lilya.2lp.in/2.5.0/RULES.md`
 
 ---
 
 <!-- ===================================================================== -->
-<!-- CAMADA 1: https://gost.2lp.in/3.2.0/RULES.md -->
+<!-- CAMADA 1: https://gost.2lp.in/3.3.0/RULES.md -->
 <!-- ===================================================================== -->
 
 ---
 standard: "gost"
 tier: "fundamental"
-version: "3.2.0"
+version: "3.3.0"
 locale: "pt-br"
 authority: "Standards Committee"
-published_at: "2026-12-16"
+published_at: "2026-12-21"
 ---
 
 # GOST — Metanorma Fundamental para Repositórios Abertos
-**Versão da Norma:** `3.2.0`  
+**Versão da Norma:** `3.3.0`  
 **Status:** Oficial / Metanorma Fundamental  
 **Referência:** ГОСТ (Государственный Стандарт / General Open Source Standard)
 
@@ -239,6 +239,15 @@ O arquivo `.gost/metadata.json` é a autoridade central (SSOT) para identidade, 
   - *Versão Short:* `v{MAJOR}.{MINOR}.{PATCH}` (truncada antes do `-` ou `+`) para cabeçalhos, banners e títulos.
   - *Versão Long:* String integral idêntica ao arquivo `VERSION` para rodapés e CLI `--version`.
 * **Sincronia Multi-Arquivo Mandatória:** A versão base declarada em `VERSION` deve coincidir rigorosamente com a versão declarada no topo do `CHANGELOG.md`, no arquivo `site/index.html` e nos manifestos de pacotes correspondentes (`Cargo.toml`, `package.json`, `composer.json`, `DESCRIPTION`).
+* **Identidade de Versão dos Artefatos Distribuídos:** A sincronia multi-arquivo estende-se ao artefato construído: a versão embutida em qualquer artefato distribuído (APK, binário, pacote) é um manifesto da versão canônica e **DEVE** coincidir com ela.
+  - **Carimbo único:** Todo artefato distribuído **DEVE** carregar exatamente a versão canônica do commit de onde foi construído — a calculada pelo Maestro (cccp) e registrada no arquivo `VERSION` da `main` naquele commit. Não existe segunda versão: nem a do índice, nem a da vitrine, nem a embutida no app **PODEM** divergir dela.
+  - **`versionCode` derivado e monotônico:** Em plataformas com código numérico de versão (Android), o `versionCode` **DEVE** derivar da versão canônica por fórmula monotônica sobre **todo o histórico de publicação do pacote**: o `versionCode` é a **contagem total de commits da `main`** desde o início do repositório. O contador **nunca zera** — nem em tag estável, nem em mudança de linha de release — e nunca é reutilizado. **Transição:** pacote que já publicou códigos por outra fórmula (contador `dev`, fórmula de data) pode ter código histórico maior que a contagem na adoção; nesse caso, a primeira publicação sob esta fórmula **exige reinstalação manual** nos aparelhos afetados, uma única vez. É **proibido** compensar a transição com offset, constante de ajuste ou exceção por pacote: a fórmula é absoluta.
+  - **Versão é identidade, não rótulo:** É proibido republicar conteúdo diferente sob a mesma versão. Mudou o conteúdo, a versão **DEVE** mudar — sem exceção, nem para correção pequena.
+  - **Conferência na esteira (fail-fast, §2.3):** A CI de cada repositório que distribui artefato **DEVE** conferir o carimbo do artefato contra o `VERSION` do commit e **DEVE** falhar em caso de divergência: dessincronismo de versão é erro de esteira, nunca surpresa em produção. A conferência **barra a publicação**: artefato cuja versão diverge da canônica do commit, ou commit cujo `VERSION` está atrás da versão calculada pelo Maestro, **não publica** — o job de publicação **DEVE** falhar antes do upload, com código próprio e diagnóstico escandaloso.
+  - **Bump canônico — o ator é a esteira do próprio repositório:** após merge na `main` protegida, o job de bump da esteira do repo calcula a versão pelo Maestro (cccp) e entrega o commit por branch curta `chore/version-bump-<NNN>` + PR sem ticket (exceção da Cláusula 7, §5.1), com auto-merge nativo da forja preso ao head exato e CI verde. São **vedados**: push direto com whitelist ou bypass criado para esse fim, e ator externo (CD/Kombinat) com credencial de escrita na árvore-fonte.
+  - **Anti-laço sem `[skip ci]` manual:** o merge do bump dispara a esteira normalmente; quem não gera novo bump é a guarda do job sobre o HEAD `chore(version):`. Publicação e CD rodam sobre a `main` já bumpada, sem dispatch manual.
+  - **`ERR_BUMP_PUSH`:** qualquer recusa ou falha ao entregar o bump (push, abertura do PR, auto-merge, credencial incapaz) **DEVE** falhar a esteira com o código `ERR_BUMP_PUSH`, nomeando repositório, versão esperada, etapa que recusou e ponteiro para esta cláusula (§2.3, fail-fast barulhento). Falha silenciosa, ou seguir sem bump, é violação desta norma.
+  *(Evidências: lauda#233 e lauda#236 — a cadeia do bump provada ao vivo (o job abre o PR de bump, o merge acontece pela forja e o `VERSION` da `main` avança); Lauda com o `VERSION` congelado em `0.6.0-dev.262` e APK novo republicado sob a mesma versão enquanto o app instalado exibia `dev.267`; quati#31 e tatupeba#36 com o mesmo sintoma de bump órfão.)*
 
 ### 4.2 Arquivo `CHANGELOG.md`
 * O repositório **DEVE** manter um histórico de modificações legível por humanos e baseado no padrão [Keep a Changelog](https://keepachangelog.com/).
@@ -267,7 +276,10 @@ O fluxo de trabalho em repositórios GOST **DEVE** seguir o ciclo rigoroso de **
    - `docs`: Isenção formal das Fases 4 a 7 (exige estritamente as Fases 1, 2, 3, 8 e 9).
    - `chore`: Isenção formal das Fases 4 e 7 para manutenções de infraestrutura (exige estritamente as Fases 1, 2, 3, 5, 8 e 9).
 7. **Proibição Absoluta de Commit Direto na `main`:** É estritamente proibido commitar diretamente na branch base `main`. Todo trabalho reside em branch de ticket isolada.
-   - **Exceção Delimitada (sem ticket, sem branch):** Commits dos tipos `chore`, `ci` e `build` **PODEM** ser feitos diretamente na `main`, sem ticket e sem branch, desde que cumpram cumulativamente as condições: (a) tratar-se de correção pequena; e (b) não envolver nenhum código de produto — apenas arquivos de configuração, documentação, CI ou build. Fora dessas condições, commits `chore`, `ci` e `build` seguem o fluxo normal com ticket e branch (o `chore`, pelo fast-track da Cláusula 6).
+   - **Exceção Delimitada (sem ticket):** Commits dos tipos `chore`, `ci` e `build` **PODEM** ser feitos sem ticket, desde que cumpram cumulativamente as condições: (a) tratar-se de correção pequena; e (b) não envolver nenhum código de produto — apenas arquivos de configuração, documentação, CI ou build. A rota de entrega depende da branch protection da `main`:
+     - **Sem branch protection na `main`** (ou com whitelist de push que admita o autor): o commit **PODE** ser feito diretamente na `main`, sem branch.
+     - **Com branch protection na `main` sem whitelist de push:** o commit direto é recusado pela forja, e a exceção **DEVE** ser entregue por branch curta `chore/<desc>` e pull request **sem ticket**, com merge exclusivamente pela forja (Cláusula 10) após CI verde no head exato, quando houver CI. É vedado contornar a protection para preservar a forma direta — em especial, **NÃO DEVE** ser criada whitelist de push com esse fim, pois a forja não restringe push por tipo de commit e a whitelist abriria push direto irrestrito na `main`.
+     Fora dessas condições, commits `chore`, `ci` e `build` seguem o fluxo normal com ticket e branch (o `chore`, pelo fast-track da Cláusula 6). *(Evidência: kombinat#68 — o chore do snapshot `docs/external/gossnab.yaml`, commit `191165b`, foi recusado no push direto à `main` protegida e pousou por branch curta + PR sem ticket + merge pela forja.)*
 8. **Atomicidade Estrita de Tickets:** Todo ticket de entrega (`feat`, `fix`, `refactor`, `test`, `docs`, `chore`) DEVE ser atômico, contemplando exatamente uma única funcionalidade, correção, refatoração ou escopo normativo indivisível. É vedado agrupar entregas desconexas sob o mesmo ID de ticket.
 9. **Tickets Macro (Agregadores e Épicos) e Proibição Absoluta de Commits Diretos:** As definições formais dos tipos constam do §5.4; esta cláusula regula o regime dos tickets macro.
    - **Natureza:** Tickets macro destinam-se exclusivamente ao planejamento de alto nível, especificação de arquitetura ampla ou agrupamento temático de múltiplos tickets dependentes (agregador: §5.4) ou a empreendimentos com CI e deploy próprios (épico: §5.4).
@@ -278,7 +290,7 @@ O fluxo de trabalho em repositórios GOST **DEVE** seguir o ciclo rigoroso de **
    - **Épicos — CI e Deploy Próprios:** O épico passa na CI como qualquer entrega e possui estratégia de deploy própria, em canal separado do estável (**canal alpha**): a branch `epic/<slug>` (§5.2) publica exclusivamente no canal alpha e nunca promove artefato ao canal estável. A promoção ao estável ocorre somente no fechamento do épico, pela integração da branch à `main`.
    - **Tickets Secundários (Subtickets):** O corpo do ticket secundário **DEVE** declarar o pai na forma `Pai: #<id>` e manter referência cruzada com a lista viva do macro. O secundário conserva atomicidade integral (Cláusula 8 e §5.4) e percorre o ciclo DD-TDD completo; o seu laudo de fechamento (ph9) **alimenta** o laudo consolidado do macro, que o referencia no encerramento.
 10. **Merge Exclusivo da Forja:** A integração de branch à `main` (merge) é **ato exclusivo da forja**, executado pelo botão ou pela API da forja. Nenhuma ferramenta de ciclo integra branch por push local: o subcomando de merge do Maestro é **recusado**, com mensagem apontando para a forja — merge local por push deixa o estado da forja incoerente (PR consta aberto/não mergeado com o conteúdo já na `main`), ao passo que o merge pela forja mantém estado, portões de CI obrigatória e webhooks coerentes num lugar só. O Maestro mantém, sem mudança: abertura de branch, commits de fase, push de branch de trabalho, fechamento ph9 com o laudo no commit da branch, e release/tag.
-    - **Fronteira com a Cláusula 7:** Os commits autorizados diretamente na `main` pela exceção delimitada (`chore`/`ci`/`build`, sem código, sem ticket) são **commits, não merges** — a exceção permanece intacta e não é afetada por esta cláusula.
+    - **Fronteira com a Cláusula 7:** Nos repositórios sem branch protection, os commits autorizados diretamente na `main` pela exceção delimitada (`chore`/`ci`/`build`, sem código, sem ticket) são **commits, não merges**. Nos repositórios com branch protection sem whitelist de push, a mesma exceção é entregue por PR sem ticket cujo merge é ato desta cláusula — muda a rota de entrega, não a natureza da exceção, que continua sem ticket e sem ciclo de fases.
 
 **Exemplo mínimo de épico bem formado (informativo):**
 
@@ -618,28 +630,28 @@ Toda regra declarada em qualquer camada da hierarquia normativa carrega uma seve
 ---
 
 <!-- ===================================================================== -->
-<!-- CAMADA 2: https://gosplan.2lp.in/1.2.0/RULES.md -->
+<!-- CAMADA 2: https://gosplan.2lp.in/1.3.0/RULES.md -->
 <!-- ===================================================================== -->
 
 ---
 standard: "gosplan"
 tier: "strategic"
-version: "1.2.0"
+version: "1.3.0"
 locale: "pt-br"
 authority: "Standards Committee"
-published_at: "2026-12-16"
+published_at: "2026-12-21"
 inherits_from:
   standard: "gost"
   tier: "fundamental"
-  version: "3.2.0"
-  base_url: "https://gost.2lp.in/3.2.0/"
+  version: "3.3.0"
+  base_url: "https://gost.2lp.in/3.3.0/"
 ---
 
 # GOSPLAN — Norma Estratégica Plurianual
 
 ## 1. Escopo e Propósito
 O **GOSPLAN** define as diretrizes estratégicas plurianuais de desenvolvimento de software, a filosofia metodológica orientada a testes e documentação e os protocolos canônicos de ciclo de vida para todo o ecossistema.
-Subordina-se estritamente à Metanorma Fundamental GOST v3.2.0.
+Subordina-se estritamente à Metanorma Fundamental GOST v3.3.0.
 
 ---
 
@@ -841,21 +853,21 @@ As severidades abaixo aplicam a diretriz em camadas da GOST (§17): `error` é r
 ---
 
 <!-- ===================================================================== -->
-<!-- CAMADA 3: https://kollontai.2lp.in/2.4.0/RULES.md -->
+<!-- CAMADA 3: https://kollontai.2lp.in/2.5.0/RULES.md -->
 <!-- ===================================================================== -->
 
 ---
 standard: "kollontai"
 tier: "tactical"
-version: "2.4.0"
+version: "2.5.0"
 locale: "pt-br"
 authority: "Standards Committee"
-published_at: "2026-12-16"
+published_at: "2026-12-21"
 inherits_from:
   standard: "gosplan"
   tier: "strategic"
-  version: "1.2.0"
-  base_url: "https://gosplan.2lp.in/1.2.0/"
+  version: "1.3.0"
+  base_url: "https://gosplan.2lp.in/1.3.0/"
 ---
 
 # Perfil de Implementação GOST: Kollontai
@@ -1246,7 +1258,7 @@ Todo repositório declara seu perfil folha, versão imutável, linguagens e idio
 ```toml
 # .gost/profile.toml
 url = "https://kollontai.2lp.in"
-version = "2.4.0"
+version = "2.5.0"
 languages = ["rust"]
 locales = ["pt-br", "en"]
 ```
@@ -1358,33 +1370,33 @@ A autoridade tática de homologação de toolchains, compiladores e convenções
 - **PHP:** `languages/php.md` — PHP 8.5+ canônico, compatibilidade reversa 8.2+ e `declare(strict_types=1);`.
 - **R:** `languages/r.md` — R 4.3+ e reprodutibilidade matemática absoluta.
 
-As especificações de linguagem possuem versionamento SemVer subordinado à norma tática e são publicadas sob `https://kollontai.2lp.in/2.4.0/languages/<lang>.md`.
+As especificações de linguagem possuem versionamento SemVer subordinado à norma tática e são publicadas sob `https://kollontai.2lp.in/2.5.0/languages/<lang>.md`.
 
 ---
 
 <!-- ===================================================================== -->
-<!-- CAMADA 4: https://lilya.2lp.in/2.4.0/RULES.md -->
+<!-- CAMADA 4: https://lilya.2lp.in/2.5.0/RULES.md -->
 <!-- ===================================================================== -->
 
 ---
 standard: "lilya"
 tier: "operational"
-version: "2.4.0"
+version: "2.5.0"
 locale: "pt-br"
 authority: "Standards Committee"
-published_at: "2026-12-16"
+published_at: "2026-12-21"
 inherits_from:
   standard: "kollontai"
   tier: "tactical"
-  version: "2.4.0"
-  base_url: "https://kollontai.2lp.in/2.4.0/"
+  version: "2.5.0"
+  base_url: "https://kollontai.2lp.in/2.5.0/"
 ---
 
 # Perfil de Implementação GOST: Lilya
 
 > **Sobre este Perfil:**  
 > O perfil **Lilya** é a especialização autoral, pessoal e de infraestrutura do padrão **[GOST 3.2.0](https://gost.2lp.in/3.2.0/RULES.md)**.  
-> Ele estende diretamente o perfil base **[Kollontai 2.4.0](https://kollontai.2lp.in/2.4.0/RULES.md)** (`inherits_from: https://kollontai.2lp.in/2.4.0/`), herdando a autoridade do Maestro **`cccp`**, a matriz de toolchains homologadas e os protocolos de distribuição, aplicando precedência estrita (*deep override*) para a forja canônica em `gambi.2lp.in`, publicação na borda (`*.2lp.in`), catálogo de binários (`banca.2lp.in`), afirmação identitária transfeminista no rodapé e entrega contínua nos servidores `obizero`, `obione` e `obitwo`.
+> Ele estende diretamente o perfil base **[Kollontai 2.5.0](https://kollontai.2lp.in/2.5.0/RULES.md)** (`inherits_from: https://kollontai.2lp.in/2.5.0/`), herdando a autoridade do Maestro **`cccp`**, a matriz de toolchains homologadas e os protocolos de distribuição, aplicando precedência estrita (*deep override*) para a forja canônica em `gambi.2lp.in`, publicação na borda (`*.2lp.in`), catálogo de binários (`banca.2lp.in`), afirmação identitária transfeminista no rodapé e entrega contínua nos servidores `obizero`, `obione` e `obitwo`.
 
 ---
 
@@ -1663,14 +1675,14 @@ Todo repositório regulado pelo perfil **Lilya** declara sua adesão exclusivame
 ```toml
 # .gost/profile.toml
 url = "https://lilya.2lp.in"
-version = "2.4.0"
+version = "2.5.0"
 languages = ["rust"]
 locales = ["pt-br", "en"]
 ```
 
 ### Provisionamento e Compilação em Cascata
 1. **Dia Zero (`gossnab new`):** O comando `gossnab new <slug>` cria a anatomia completa (`.gost/profile.toml`, `.gost/metadata.json`, `.gost/delivery.toml`, `.cccprc`, `VERSION`, `CHANGELOG.md`, `LICENSE`, `README.md`, `site/` e `.forgejo/workflows/ci.yml`).
-2. **Montagem Local (`cccp gost setup` / `cccp profile assemble`):** Compila `.gost/GOST.md` e `.gost/rules.toml` em cascata (`GOST 3.2.0 -> GOSPLAN 1.2.0 -> Kollontai 2.4.0 -> Lilya 2.4.0`) somando `CUSTOM.md` e `custom-rules.toml` locais.
+2. **Montagem Local (`cccp gost setup` / `cccp profile assemble`):** Compila `.gost/GOST.md` e `.gost/rules.toml` em cascata (`GOST 3.3.0 -> GOSPLAN 1.3.0 -> Kollontai 2.5.0 -> Lilya 2.5.0`) somando `CUSTOM.md` e `custom-rules.toml` locais.
 3. **Auditoria (`cccp check --strict`):** Executa as regras declarativas compiladas (Kollontai + Lilya) sem leitura de manifestos legados.
 
 ---
