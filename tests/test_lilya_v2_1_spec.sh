@@ -15,7 +15,7 @@ FAILED=0
 if grep -qF 'standard: "lilya"' "$PROFILE" && \
    grep -qF 'tier: "operational"' "$PROFILE" && \
    grep -qF 'standard: "kollontai"' "$PROFILE" && \
-   grep -qF 'base_url: "https://kollontai.2lp.in/2.4.0/"' "$PROFILE"; then
+   grep -qF 'base_url: "https://kollontai.2lp.in/2.5.0/"' "$PROFILE"; then
     echo "  [PASS] Frontmatter universal com herança de kollontai conforme"
 else
     echo "  [FAIL] Frontmatter universal ausente ou incorreto em profile.md"
@@ -30,20 +30,20 @@ else
     echo "  [PASS] Ausência de termos imperialistas em profile.md e site/"
 fi
 
-# 2.1 Paridade de site/2.4.0/RULES.md com profile.md
-if ! cmp -s "$PROFILE" "$REPO_DIR/site/2.4.0/RULES.md"; then
-    echo "  [FAIL] site/2.4.0/RULES.md diverge de profile.md"
+# 2.1 Paridade de site/2.5.0/RULES.md com profile.md
+if ! cmp -s "$PROFILE" "$REPO_DIR/site/2.5.0/RULES.md"; then
+    echo "  [FAIL] site/2.5.0/RULES.md diverge de profile.md"
     FAILED=1
 else
-    echo "  [PASS] site/2.4.0/RULES.md sincronizado com profile.md"
+    echo "  [PASS] site/2.5.0/RULES.md sincronizado com profile.md"
 fi
 
-# 2.2 Paridade de site/2.4.0/RULES.toml com rules.toml
-if ! cmp -s "$RULES" "$REPO_DIR/site/2.4.0/RULES.toml"; then
-    echo "  [FAIL] site/2.4.0/RULES.toml diverge ou ausente em relacao a rules.toml"
+# 2.2 Paridade de site/2.5.0/RULES.toml com rules.toml
+if ! cmp -s "$RULES" "$REPO_DIR/site/2.5.0/RULES.toml"; then
+    echo "  [FAIL] site/2.5.0/RULES.toml diverge ou ausente em relacao a rules.toml"
     FAILED=1
 else
-    echo "  [PASS] site/2.4.0/RULES.toml sincronizado com rules.toml"
+    echo "  [PASS] site/2.5.0/RULES.toml sincronizado com rules.toml"
 fi
 
 # 3. Formalização do Gossnab e banimento de manifestos estáticos
@@ -85,7 +85,7 @@ for r_id, exp_name in expected_rules.items():
     assert act_name == exp_name, f"Nome incorreto em {r_id}: {act_name} != {exp_name}"
     assert "script" in r_data, f"Script ausente em {r_id}"
     assert "gost." in r_data["script"], f"Script deve chamar gost.* em {r_id}"
-    assert "https://lilya.2lp.in/2.4.0/rules/" in r_data.get("docs_url", ""), f"docs_url deve apontar para 2.4.0 em {r_id}"
+    assert "https://lilya.2lp.in/2.5.0/rules/" in r_data.get("docs_url", ""), f"docs_url deve apontar para 2.5.0 em {r_id}"
 '; then
     echo "  [PASS] rules.toml validado com as 9 portarias operacionais canônicas"
 else
@@ -113,11 +113,11 @@ else
     FAILED=1
 fi
 
-# 6. VERSION deve ser 2.4.0
-if [ -f "$VERSION_FILE" ] && [ "$(cat "$VERSION_FILE" | tr -d '[:space:]')" = "2.4.0" ]; then
-    echo "  [PASS] VERSION fixado em 2.4.0"
+# 6. VERSION deve ser 2.5.0
+if [ -f "$VERSION_FILE" ] && [ "$(cat "$VERSION_FILE" | tr -d '[:space:]')" = "2.5.0" ]; then
+    echo "  [PASS] VERSION fixado em 2.5.0"
 else
-    echo "  [FAIL] VERSION nao e 2.4.0"
+    echo "  [FAIL] VERSION nao e 2.5.0"
     FAILED=1
 fi
 
@@ -160,7 +160,7 @@ assert ver.startswith("v"), "Deveria identificar presenca de prefixo v"
 echo "  [PASS] Mutante 4 (rejeição de prefixo v em VERSION) detectado"
 
 # Mutante 5: detecção de termo proibido em site/
-cat "$REPO_DIR/site/2.4.0/RULES.md" > "$TMP_MUT"
+cat "$REPO_DIR/site/2.5.0/RULES.md" > "$TMP_MUT"
 echo "soberania total" >> "$TMP_MUT"
 if grep -qi "soberan" "$TMP_MUT"; then
     echo "  [PASS] Mutante 5 (termo proibido em site/ detectado) conforme"

@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Documentation
+- **spec:** cascata de versões — Lilya 2.5.0 herdando Kollontai 2.5.0 (cadeia da tranche §4.1), snapshot `site/2.5.0` e `UPGRADE.md` encadeado (`replaces` 2.4.0, `valid_since` 2.1.0) (ref #40)
+
+### Documentation
 - **spec:** cascata de versões da revisão 2026-12 — Lilya 2.4.0 herdando a Kollontai 2.4.0, snapshot `site/2.4.0` e `UPGRADE.md` encadeado (`replaces` 2.3.0, `valid_since` 2.1.0) (closes #32)
 - **spec:** severidades do catálogo Lilya reclassificadas pela diretriz em camadas da GOST (§17) — LILYA-002 e LILYA-006 para `warn`, 7 mantidas em `error`, coluna Severidade no §10 e nova §10.1 com antes/depois e justificativas; snapshot `site/2.3.0/RULES.*` sincronizado no próprio ticket (decisão A) (closes #33)
 
@@ -165,6 +168,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+- **spec:** cascata de versões — Lilya 2.5.0 herdando Kollontai 2.5.0 (cadeia da tranche §4.1), snapshot `site/2.5.0` e `UPGRADE.md` encadeado (`replaces` 2.4.0, `valid_since` 2.1.0) (ref #40)
+
 ### Features
 - **docs:** migrar specs efemeras de `docs/` para a forja, sanear vocabulario e purgar diretorio conforme `GOSPLAN-005` (closes #31)
 - **profile:** elevar Lilya para `2.3.0` herdando Kollontai `2.3.0`, formalizar `.gost/profile.toml` + `gossnab new` e publicar `site/2.3.0/` (closes #30)
@@ -197,6 +203,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **rules:** migrar regras para rules.toml com scripts Lua em gost.* e locales (ref #14)
 
 ## [Unreleased]
+
+### Documentation
+- **spec:** cascata de versões — Lilya 2.5.0 herdando Kollontai 2.5.0 (cadeia da tranche §4.1), snapshot `site/2.5.0` e `UPGRADE.md` encadeado (`replaces` 2.4.0, `valid_since` 2.1.0) (ref #40)
 
 ### Refactored
 - **site:** unificar artefatos normativos sob site/{version}/ eliminando rotas duplicadas (closes #22)
